@@ -484,7 +484,7 @@ report_t(tt2, "Homograph benefits Type+Tongue-Tap vs Type+Speak")
 # t test on Homographs benefits in Type+Tongue-Tap vs. Type
 tt3 <- t.test(gbl_sw_costs[gbl_sw_costs$condition == "Type+Tongue-Tap", "sw_costs"],
              gbl_sw_costs[gbl_sw_costs$condition == "Type", "sw_costs"]
-             , var.equal = T, paired = T, alternative = "g")
+             , var.equal = T, paired = T, alternative = ifelse(exp == "Exp1", "l", "g"))
 report_t(tt3, "Homograph benefits Type+Tongue-Tap vs Type")
 
 # ----- Non prereg t-test on sw costs in LD=0 ----------
@@ -604,7 +604,8 @@ report_t(tt2, "Type+Tongue-Tap vs Type")
 
 # t test of Type+Speak versus Type+TT
 tt3 <- t.test(gbl1[gbl1$condition == "Type+Tongue-Tap", "meanaccuracy_analyses_First"],
-             gbl1[gbl1$condition == "Type+Speak", "meanaccuracy_analyses_First"], paired = T, var.equal = T, alternative = "l")
+             gbl1[gbl1$condition == "Type+Speak", "meanaccuracy_analyses_First"], paired = T, var.equal = T,
+             alternative = ifelse(exp == "Exp1", "g", "l"))
 report_t(tt3, "Type+Tongue-Tap vs Type+Speak")
 
 # preregistred t-tests on switch costs across naming conditions ----------------
@@ -628,8 +629,10 @@ tt2 <- t.test(gbl_sw_costs[gbl_sw_costs$condition == "Type+Speak", "sw_costs"],
 report_t(tt2, "Switch costs Type+Speak vs Type+Tongue-Tap")
 
 # t test on switch costs in Type vs Type+Tongue-Tap
+# one-tailed, in the direction of the observed means, as preregistered (greater in Exp. 1, less in Exp. 2)
 tt3 <- t.test(gbl_sw_costs[gbl_sw_costs$condition == "Type", "sw_costs"],
-             gbl_sw_costs[gbl_sw_costs$condition == "Type+Tongue-Tap", "sw_costs"], paired = T, var.equal = T, alternative = "g")
+             gbl_sw_costs[gbl_sw_costs$condition == "Type+Tongue-Tap", "sw_costs"], paired = T, var.equal = T,
+             alternative = ifelse(exp == "Exp1", "g", "l"))
 report_t(tt3, "Switch costs Type vs Type+Tongue-Tap")
 
 # preregistred t-tests on switch costs against 0 ----------------
